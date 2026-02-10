@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kp.camp | Tactical Luxury Expedition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            scroll-behavior: smooth;
+            background-color: #0F0F0F;
+        }
+        .font-rugged { font-family: 'Bebas Neue', cursive; }
+        
+        /* Topographic Background Pattern */
+        .topo-bg {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M0 10 Q 25 0 50 10 T 100 10 M0 30 Q 25 20 50 30 T 100 30 M0 50 Q 25 40 50 50 T 100 50 M0 70 Q 25 60 50 70 T 100 70 M0 90 Q 25 80 50 90 T 100 90' stroke='%23ffffff' stroke-width='0.5' fill='none' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        .glass-dark { 
+            background: rgba(20, 20, 20, 0.7); 
+            backdrop-filter: blur(15px); 
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .adventure-gradient {
+            background: linear-gradient(to bottom, rgba(15, 15, 15, 0), rgba(15, 15, 15, 1));
+        }
+
+        .card-adventure {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-adventure:hover {
+            transform: scale(1.02) translateY(-5px);
+            border-color: #f97316; /* Orange-500 */
+        }
+
+        .btn-tactical {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-tactical::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        .btn-tactical:hover::after {
+            left: 100%;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0f0f; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f97316; }
+    </style>
+</head>
+<body class="text-white topo-bg">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 py-4 transition-all duration-500 glass-dark border-b border-white/5">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-orange-600 p-2 rounded-lg rotate-3 group cursor-pointer hover:rotate-0 transition-transform">
+                    <i data-lucide="compass" class="w-6 h-6 text-white animate-pulse"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tighter uppercase">kp<span class="text-orange-500">.camp</span></span>
+            </div>
+            <div class="hidden md:flex gap-10 text-[10px] font-black uppercase tracking-[0.3em] text-white/50">
+                <a href="#" class="hover:text-orange-500 transition-colors">Expedition</a>
+                <a href="#" class="hover:text-orange-500 transition-colors">Equipment</a>
+                <a href="#" class="hover:text-orange-500 transition-colors">Manifesto</a>
+            </div>
+            <div class="flex items-center gap-6">
+                <button class="hidden md:block text-[10px] font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors">Sign In</button>
+                <button class="bg-white text-black px-8 py-3 rounded-full text-[10px] font-black uppercase tracking-[0.2em] hover:bg-orange-500 hover:text-white transition-all btn-tactical shadow-xl">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="app-container" class="pt-20">
+        
+        <!-- STEP 1: HOME & SELECTION -->
+        <section id="view-selection" class="container mx-auto px-6 py-20 min-h-[90vh] flex flex-col justify-center animate-in fade-in duration-700">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+                <div class="lg:col-span-7">
+                    <h1 class="text-7xl md:text-9xl font-rugged leading-[0.85] mb-8 uppercase">
+                        Beyond <br /> <span class="text-orange-500">The Horizon</span>
+                    </h1>
+                    <p class="text-white/40 text-lg max-w-xl font-medium leading-relaxed">
+                        Kami tidak hanya membawa Anda ke puncak. Kami memberikan ekspedisi taktis dengan kenyamanan tanpa batas. Pilih medan tempur Anda hari ini.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 flex justify-end">
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-3xl backdrop-blur-sm">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-orange-500"></i>
+                            </div>
+                            <span class="text-xs font-bold uppercase tracking-widest">Safety Certified</span>
+                        </div>
+                        <p class="text-[11px] text-white/30 leading-relaxed uppercase tracking-tighter">Semua tim kami dilengkapi dengan sertifikasi navigasi dan medis internasional.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Private Trip -->
+                <div onclick="showView('view-mountains', 'Private')" class="group relative h-[450px] rounded-[2rem] overflow-hidden cursor-pointer card-adventure border-2 border-white/5">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=1000" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000" alt="Private">
+                    <div class="absolute inset-0 adventure-gradient"></div>
+                    <div class="absolute inset-0 border-2 border-white/0 group-hover:border-orange-500/50 rounded-[2rem] transition-all"></div>
+                    <div class="absolute bottom-10 left-10 right-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="h-[1px] w-8 bg-orange-500"></div>
+                            <span class="text-[10px] font-bold text-orange-500 uppercase tracking-[0.4em]">Tactical Elite</span>
+                        </div>
+                        <h2 class="text-5xl font-rugged text-white mb-2 uppercase tracking-wide">Private Trip</h2>
+                        <p class="text-white/50 text-xs mb-8 max-w-xs uppercase tracking-widest leading-loose">Misi khusus. Tim Anda. Jadwal Anda. Tanpa kompromi.</p>
+                        <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-orange-500 group-hover:border-orange-500 transition-all">
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Open Trip -->
+                <div onclick="showView('view-mountains', 'Open')" class="group relative h-[450px] rounded-[2rem] overflow-hidden cursor-pointer card-adventure border-2 border-white/5">
+                    <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?q=80&w=1000" class="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-1000" alt="Open">
+                    <div class="absolute inset-0 adventure-gradient"></div>
+                    <div class="absolute inset-0 border-2 border-white/0 group-hover:border-orange-500/50 rounded-[2rem] transition-all"></div>
+                    <div class="absolute bottom-10 left-10 right-10">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="h-[1px] w-8 bg-orange-500"></div>
+                            <span class="text-[10px] font-bold text-orange-500 uppercase tracking-[0.4em]">Massive Raid</span>
+                        </div>
+                        <h2 class="text-5xl font-rugged text-white mb-2 uppercase tracking-wide">Open Trip</h2>
+                        <p class="text-white/50 text-xs mb-8 max-w-xs uppercase tracking-widest leading-loose">Bergabung dalam skuad petualang. Taklukkan puncak bersama-sama.</p>
+                        <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-orange-500 group-hover:border-orange-500 transition-all">
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 2: MOUNTAIN LIST -->
+        <section id="view-mountains" class="hidden container mx-auto px-6 py-20 animate-in slide-in-from-right-10 duration-500">
+            <div class="mb-20 flex flex-col md:flex-row justify-between items-end gap-10">
+                <div class="max-w-xl">
+                    <button onclick="showView('view-selection')" class="flex items-center gap-3 text-orange-500 text-[10px] font-black uppercase tracking-[0.3em] mb-6 hover:translate-x-[-5px] transition-transform">
+                        <i data-lucide="move-left" class="w-4 h-4"></i> Kembali
+                    </button>
+                    <h2 class="text-6xl font-rugged uppercase leading-none">Target <span id="trip-type-label" class="text-orange-500">Destinasi</span></h2>
+                </div>
+                <div class="flex gap-4 glass-dark p-2 rounded-2xl">
+                    <button class="bg-orange-500 text-white px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest">Semua</button>
+                    <button class="px-6 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest text-white/40 hover:text-white">Populer</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Rinjani -->
+                <div onclick="showView('view-booking', 'Rinjani')" class="group glass-dark rounded-[2.5rem] overflow-hidden cursor-pointer card-adventure border border-white/5">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1544918877-460615b4bc10?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute bottom-6 left-6 flex gap-2">
+                            <span class="px-3 py-1 bg-black/80 backdrop-blur-md text-[9px] font-black text-white uppercase tracking-[0.2em] rounded-lg border border-white/10 italic">Lombok / 3726 MDPL</span>
+                        </div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-3xl font-rugged uppercase tracking-wider">Gunung Rinjani</h3>
+                            <div class="text-orange-500 flex items-center gap-1 font-bold text-sm italic">5.0 <i data-lucide="star" class="w-3.5 h-3.5 fill-orange-500"></i></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-8 pt-4 border-t border-white/5">
+                            <div class="flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest">
+                                <i data-lucide="clock" class="w-4 h-4"></i> 5D 4N
+                            </div>
+                            <div class="flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest">
+                                <i data-lucide="activity" class="w-4 h-4 text-orange-500"></i> Hard
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-[9px] text-white/30 font-bold uppercase tracking-widest mb-1 italic">Equipment Package</p>
+                                <p class="text-2xl font-bold text-white tracking-tighter">IDR 5.500k</p>
+                            </div>
+                            <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Semeru -->
+                <div onclick="showView('view-booking', 'Semeru')" class="group glass-dark rounded-[2.5rem] overflow-hidden cursor-pointer card-adventure border border-white/5">
+                    <div class="h-80 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1000" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000">
+                        <div class="absolute bottom-6 left-6 flex gap-2">
+                            <span class="px-3 py-1 bg-black/80 backdrop-blur-md text-[9px] font-black text-white uppercase tracking-[0.2em] rounded-lg border border-white/10 italic">Malang / 3676 MDPL</span>
+                        </div>
+                    </div>
+                    <div class="p-10">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-3xl font-rugged uppercase tracking-wider">Gunung Semeru</h3>
+                            <div class="text-orange-500 flex items-center gap-1 font-bold text-sm italic">4.9 <i data-lucide="star" class="w-3.5 h-3.5 fill-orange-500"></i></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-8 pt-4 border-t border-white/5">
+                            <div class="flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest">
+                                <i data-lucide="clock" class="w-4 h-4"></i> 4D 3N
+                            </div>
+                            <div class="flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest">
+                                <i data-lucide="activity" class="w-4 h-4 text-orange-500"></i> Medium
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <div>
+                                <p class="text-[9px] text-white/30 font-bold uppercase tracking-widest mb-1 italic">Equipment Package</p>
+                                <p class="text-2xl font-bold text-white tracking-tighter">IDR 3.250k</p>
+                            </div>
+                            <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                                <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 3: BOOKING FORM -->
+        <section id="view-booking" class="hidden container mx-auto px-6 py-20 animate-in zoom-in-95 duration-500">
+            <div class="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16">
+                <div class="flex-grow">
+                    <button onclick="showView('view-mountains')" class="flex items-center gap-3 text-white/40 text-[10px] font-bold uppercase tracking-widest mb-10 hover:text-orange-500 transition-colors">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Reselect Destination
+                    </button>
+                    <h2 class="text-6xl font-rugged uppercase tracking-tighter mb-4">Briefing <span class="text-orange-500">Operasi</span></h2>
+                    <p class="text-white/40 text-sm mb-16 uppercase tracking-[0.2em] font-medium leading-relaxed">Persiapkan diri Anda untuk ekspedisi <span id="selected-mountain-name" class="text-white font-black italic border-b border-orange-500"></span>. Skuad kami menunggu data manifest Anda.</p>
+                    
+                    <form class="space-y-12">
+                        <div class="space-y-8">
+                            <h3 class="text-[10px] font-black uppercase tracking-[0.5em] text-orange-500 flex items-center gap-4">
+                                <span class="w-8 h-[1px] bg-orange-500/30"></span> 01 Manifest Peserta
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="space-y-3">
+                                    <label class="text-[9px] font-bold text-white/30 uppercase tracking-widest ml-4">Nama Lengkap</label>
+                                    <input type="text" class="w-full bg-white/5 border border-white/10 px-8 py-5 rounded-[1.5rem] focus:border-orange-500 outline-none transition-all text-white font-bold tracking-wide" placeholder="E.G. RYU JIN">
+                                </div>
+                                <div class="space-y-3">
+                                    <label class="text-[9px] font-bold text-white/30 uppercase tracking-widest ml-4">WhatsApp Log</label>
+                                    <input type="tel" class="w-full bg-white/5 border border-white/10 px-8 py-5 rounded-[1.5rem] focus:border-orange-500 outline-none transition-all text-white font-bold tracking-wide" placeholder="+62 812 XXXX">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-8">
+                            <h3 class="text-[10px] font-black uppercase tracking-[0.5em] text-orange-500 flex items-center gap-4">
+                                <span class="w-8 h-[1px] bg-orange-500/30"></span> 02 Deployment Schedule
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <select class="w-full bg-white/5 border border-white/10 px-8 py-5 rounded-[1.5rem] focus:border-orange-500 outline-none text-white font-bold uppercase tracking-widest appearance-none cursor-pointer">
+                                    <option class="bg-[#0f0f0f]">12 - 16 Juni 2024</option>
+                                    <option class="bg-[#0f0f0f]">20 - 24 Juli 2024</option>
+                                </select>
+                                <input type="number" value="1" class="w-full bg-white/5 border border-white/10 px-8 py-5 rounded-[1.5rem] focus:border-orange-500 outline-none text-white font-bold">
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="showView('view-payment')" class="w-full bg-orange-600 text-white py-6 rounded-2xl font-black text-xs uppercase tracking-[0.5em] hover:bg-orange-500 transition-all btn-tactical shadow-2xl shadow-orange-600/20 active:scale-95">
+                            Submit Manifest
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Sidebar Tactical Info -->
+                <div class="lg:w-[400px] shrink-0">
+                    <div class="glass-dark rounded-[3rem] p-10 sticky top-32 border-2 border-white/5">
+                        <div class="relative rounded-3xl overflow-hidden h-48 mb-8">
+                            <img id="booking-side-img" src="" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                            <div class="absolute inset-0 bg-orange-500/20 mix-blend-overlay"></div>
+                        </div>
+                        <h4 id="side-mountain-name" class="text-4xl font-rugged uppercase tracking-widest mb-8"></h4>
+                        <div class="space-y-6 mb-10">
+                            <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
+                                <span class="text-white/30">Mission Type</span>
+                                <span class="text-orange-500" id="side-trip-type">ELITE PRIVATE</span>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
+                                <span class="text-white/30">Deployment</span>
+                                <span class="text-white">AIR-DROP / PORTER</span>
+                            </div>
+                        </div>
+                        <div class="pt-8 border-t border-white/10">
+                            <span class="text-[9px] text-white/20 font-black uppercase tracking-[0.4em] block mb-2">Investment Total</span>
+                            <span class="text-4xl font-bold text-white tracking-tighter italic">IDR 5.500.000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STEP 4: PAYMENT -->
+        <section id="view-payment" class="hidden container mx-auto px-6 py-20 animate-in fade-in duration-700">
+            <div class="max-w-3xl mx-auto glass-dark rounded-[4rem] border-2 border-white/5 overflow-hidden shadow-2xl">
+                <div class="bg-orange-600 p-16 text-center">
+                    <div class="w-20 h-20 bg-white/20 rounded-[2rem] flex items-center justify-center mx-auto mb-8 border-2 border-white/20">
+                        <i data-lucide="terminal" class="w-10 h-10 text-white"></i>
+                    </div>
+                    <h2 class="text-5xl font-rugged uppercase tracking-widest mb-4">Awaiting Signal</h2>
+                    <p class="text-white/70 text-xs font-bold uppercase tracking-widest">Selesaikan transaksi untuk otorisasi keberangkatan.</p>
+                </div>
+                <div class="p-16 space-y-12">
+                    <div class="flex items-center justify-between p-8 bg-white/5 rounded-3xl border border-white/5 italic">
+                        <div>
+                            <p class="text-[9px] text-white/30 font-black uppercase tracking-widest mb-2">Order ID</p>
+                            <p class="font-bold text-sm">#TX-CAMP-2024X</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[9px] text-white/30 font-black uppercase tracking-widest mb-2">Amount Due</p>
+                            <p class="text-4xl font-black text-orange-500 tracking-tighter italic">IDR 5.500k</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <h3 class="text-[10px] font-black uppercase tracking-[0.4em] text-white/40 mb-8 ml-4">Payment Gateway</h3>
+                        <div class="grid grid-cols-1 gap-6">
+                            <label class="flex items-center justify-between p-8 glass-dark rounded-3xl cursor-pointer hover:border-orange-500 transition-all group border border-white/5">
+                                <div class="flex items-center gap-6">
+                                    <div class="w-14 h-14 bg-white text-black rounded-2xl flex items-center justify-center font-black text-xs">BCA</div>
+                                    <span class="font-black text-[11px] uppercase tracking-widest group-hover:text-orange-500 transition-colors">Bank Wire (Virtual Account)</span>
+                                </div>
+                                <input type="radio" name="pay" checked class="w-6 h-6 accent-orange-500">
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-white text-black py-6 rounded-3xl font-black text-xs uppercase tracking-[0.5em] hover:bg-orange-500 hover:text-white transition-all btn-tactical shadow-2xl active:scale-95">
+                        Initialize Payment
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#080808] text-white pt-40 pb-20 mt-40 border-t border-white/5 relative overflow-hidden">
+        <!-- Decoration topo -->
+        <div class="absolute inset-0 topo-bg pointer-events-none opacity-20"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h2 class="text-[15vw] font-rugged text-white/5 leading-none uppercase mb-20 pointer-events-none select-none">
+                ADVENTURE.LUXURY
+            </h2>
+            <div class="flex flex-col items-center gap-10">
+                <div class="flex items-center gap-3">
+                    <div class="bg-orange-600 p-2 rounded-lg">
+                        <i data-lucide="tent" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <span class="text-4xl font-black tracking-tighter uppercase italic">kp<span class="text-orange-500">.camp</span></span>
+                </div>
+                <div class="flex gap-12 text-[10px] font-black uppercase tracking-[0.4em] text-white/30">
+                    <a href="#" class="hover:text-white transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-white transition-colors">Youtube</a>
+                    <a href="#" class="hover:text-white transition-colors">Tiktok</a>
+                </div>
+                <p class="text-white/20 text-[10px] font-bold uppercase tracking-[0.2em] mt-20">
+                    © 2024 KP.CAMP EXPEDITION CORE. BUILT FOR THE BOLD.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function showView(viewId, data = null) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            const activeSection = document.getElementById(viewId);
+            activeSection.classList.remove('hidden');
+
+            if (viewId === 'view-mountains') {
+                document.getElementById('trip-type-label').innerText = data || 'Destinasi';
+                window.scrollTo(0, 0);
+            }
+            
+            if (viewId === 'view-booking') {
+                document.getElementById('selected-mountain-name').innerText = data;
+                document.getElementById('side-mountain-name').innerText = data;
+                const img = data === 'Rinjani' ? 
+                    'https://images.unsplash.com/photo-1544918877-460615b4bc10?q=80&w=1000' : 
+                    'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1000';
+                document.getElementById('booking-side-img').src = img;
+                window.scrollTo(0, 0);
+            }
+
+            if (viewId === 'view-payment') {
+                window.scrollTo(0, 0);
+            }
+            
+            lucide.createIcons();
+        }
+    </script>
+</body>
+</html>
